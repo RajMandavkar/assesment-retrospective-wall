@@ -1,0 +1,56 @@
+<div class="section">
+  <div class="section-header">
+    <h3>{{ section.title }}</h3>
+
+    <button class="add-btn" (click)="openModal()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+
+  <div
+    class="card-container"
+    cdkDropList
+    [cdkDropListData]="section.cards"
+    (cdkDropListDropped)="drop($event)"
+  >
+    @for (card of section.cards; track card.id) {
+      <div cdkDrag>
+        <app-card
+          [card]="card"
+          [cardColor]="section.color"
+          (edit)="openEditModal($event)"
+        >
+        </app-card>
+      </div>
+    }
+
+    @if (isAdding) {
+      <textarea
+        [(ngModel)]="newCardText"
+        placeholder="Enter text"
+        (keyup.enter)="saveCard()"
+      >
+      </textarea>
+    }
+  </div>
+</div>
+
+@if (isModalOpen) {
+  <div class="overlay">
+    <div class="modal">
+      <h3>
+        {{ isEditMode ? "Edit Card" : section.title }}
+      </h3>
+
+      <textarea [(ngModel)]="newCardText" placeholder="Enter text"> </textarea>
+
+      <div class="buttons">
+        <button class="cancel-btn" (click)="closeModal()">Cancel</button>
+
+        <button class="save-btn" (click)="saveCard()">
+          {{ isEditMode ? "Update" : "Save" }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
